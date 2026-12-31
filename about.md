@@ -4,4 +4,6 @@ title: About
 permalink: /about/
 ---
 
-Information about this site.
+I write about whatever I like.
+
+You don't have to like it.
