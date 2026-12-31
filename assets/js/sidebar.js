@@ -117,22 +117,42 @@
 
   renderNodes(root, treeElement);
 
-  const breadcrumb = document.getElementById("breadcrumb");
+    const breadcrumb = document.getElementById("breadcrumb");
   if (breadcrumb && currentPath !== "/") {
     const parts = currentPath.split("/").filter(Boolean);
     let path = "";
+
     parts.forEach((part, index) => {
       path += `/${part}`;
-      const page = pages.find((candidate) => cleanPath(candidate.url) === path);
+
+      const page = pages.find(
+        (candidate) => cleanPath(candidate.url) === path
+      );
+
       if (index > 0) {
         const separator = document.createElement("span");
         separator.textContent = "/";
         separator.setAttribute("aria-hidden", "true");
         breadcrumb.appendChild(separator);
       }
-      const crumb = document.createElement("span");
-      crumb.textContent = page?.title || labelFromSegment(part);
-      breadcrumb.appendChild(crumb);
+
+      if (page) {
+        const link = document.createElement("a");
+        link.href = page.url;
+        link.textContent = page.title;
+        link.className = "breadcrumb-link";
+
+        if (index === parts.length - 1) {
+          link.classList.add("is-current");
+          link.setAttribute("aria-current", "page");
+        }
+
+        breadcrumb.appendChild(link);
+      } else {
+        const crumb = document.createElement("span");
+        crumb.textContent = labelFromSegment(part);
+        breadcrumb.appendChild(crumb);
+      }
     });
   }
 

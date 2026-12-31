@@ -170,6 +170,23 @@ a:hover { text-decoration: underline; }
   font-size: 12px;
 }
 
+.breadcrumb-link {
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.breadcrumb-link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.breadcrumb-link.is-current {
+  color: inherit;
+  pointer-events: none;
+  cursor: default;
+}
+
 .article h2, .article h3, .article h4 {
   margin: 2em 0 .65em;
   color: #304b6d;
