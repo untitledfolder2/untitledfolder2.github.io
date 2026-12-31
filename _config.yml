@@ -1,0 +1,16 @@
+title: Knowledge Base
+description: A simple, self-contained documentation site.
+url: ""
+baseurl: ""
+
+markdown: kramdown
+permalink: pretty
+
+# Pages are listed in the sidebar by default.
+# Set nav: false in a page's front matter to hide it.
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - node_modules

@@ -1,0 +1,25 @@
+<nav class="page-navigation" aria-label="Pages">
+  <div class="nav-caption">PAGES</div>
+  <ul class="nav-tree" id="nav-tree"></ul>
+  <noscript>
+    <p class="nav-fallback">Enable JavaScript to view the page navigation.</p>
+  </noscript>
+</nav>
+
+<script type="application/json" id="nav-data">
+[
+{% assign nav_pages = site.pages | where_exp: "p", "p.title" | where_exp: "p", "p.nav != false" | sort: "path" %}
+{% assign first_nav_page = true %}
+{% for p in nav_pages %}
+  {% unless p.url == "/" or p.url contains "/assets/" %}
+    {% unless first_nav_page %},{% endunless %}
+    {
+      "title": {{ p.title | jsonify }},
+      "url": {{ p.url | relative_url | jsonify }},
+      "path": {{ p.path | jsonify }}
+    }
+    {% assign first_nav_page = false %}
+  {% endunless %}
+{% endfor %}
+]
+</script>

@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<header class="page-heading">
+  {% if page.breadcrumbs != false %}
+    <div class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></div>
+  {% endif %}
+  <h1>{{ page.title | default: site.title | escape }}</h1>
+  {% if page.description %}
+    <p class="page-description">{{ page.description | escape }}</p>
+  {% endif %}
+</header>
+{{ content }}
